@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto'
 import { Authenticator } from '@otplib/core'
 import { createDigest, createRandomBytes } from '@otplib/plugin-crypto'
 import { keyDecoder, keyEncoder } from '@otplib/plugin-thirty-two'
@@ -75,7 +76,7 @@ export async function generateBackupCodes(count = BACKUP_CODES_COUNT): Promise<{
   for (let i = 0; i < count; i++) {
     let code = ''
     for (let j = 0; j < BACKUP_CODE_LENGTH; j++) {
-      code += Math.floor(Math.random() * 10).toString()
+      code += randomInt(0, 10).toString()
     }
     codes.push(code)
   }

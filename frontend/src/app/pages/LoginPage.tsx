@@ -119,10 +119,11 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
             {step === "credentials" ? (
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                 <div className="space-y-2">
-                  <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                  <label htmlFor="login-email" className="font-mono text-xs tracking-widest text-muted-foreground">
                     CORREO
                   </label>
                   <Input
+                    id="login-email"
                     type="email"
                     placeholder="tu@correo.com"
                     value={email}
@@ -131,10 +132,11 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                  <label htmlFor="login-password" className="font-mono text-xs tracking-widest text-muted-foreground">
                     CONTRASEÑA
                   </label>
                   <Input
+                    id="login-password"
                     type="password"
                     placeholder="••••••••••"
                     value={password}
@@ -168,10 +170,11 @@ export default function LoginPage({ onLogin }: { onLogin: () => void }) {
                   </Button>
                 )}
                 <div className="space-y-2">
-                  <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                  <label htmlFor="login-code" className="font-mono text-xs tracking-widest text-muted-foreground">
                     CÓDIGO
                   </label>
                   <Input
+                    id="login-code"
                     ref={inputRef}
                     type="text"
                     inputMode="numeric"

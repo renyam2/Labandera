@@ -19,8 +19,10 @@ const env = validateEnv()
 const app = express()
 const PORT = env.PORT
 
+// CORS restringido a los orígenes permitidos (frontend en dev y producción)
+const allowedOrigins = env.CORS_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
 app.use(helmet())
-app.use(cors())
+app.use(cors({ origin: allowedOrigins }))
 app.use(express.json())
 
 app.get('/', (req, res) => {

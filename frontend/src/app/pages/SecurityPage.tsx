@@ -16,7 +16,7 @@ import {
 type Step = "loading" | "idle" | "setup" | "verify" | "backup" | "active";
 
 function copyToClipboard(text: string) {
-  navigator.clipboard?.writeText(text);
+  void navigator.clipboard?.writeText(text)
 }
 
 export default function SecurityPage() {
@@ -46,7 +46,7 @@ export default function SecurityPage() {
   }, []);
 
   useEffect(() => {
-    loadStatus();
+    loadStatus().catch((err) => console.error('Error al cargar el estado de seguridad:', err));
   }, [loadStatus]);
 
   const handleSetup = async () => {
@@ -174,10 +174,11 @@ export default function SecurityPage() {
                   <QRCodeSVG value={setup.otpauthUri} size={400} marginSize={8} />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                  <label htmlFor="totp-secret" className="font-mono text-xs tracking-widest text-muted-foreground">
                     SECRETO (SI NO PUEDES ESCANEAR)
                   </label>
                   <Input
+                    id="totp-secret"
                     value={setup.secret}
                     readOnly
                     className="font-mono"
@@ -199,10 +200,11 @@ export default function SecurityPage() {
                   INGRESA EL CÓDIGO DE 6 DÍGITOS QUE MUESTRA TU APP AUTENTICADORA.
                 </p>
                 <div className="space-y-2">
-                  <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                  <label htmlFor="totp-code" className="font-mono text-xs tracking-widest text-muted-foreground">
                     CÓDIGO TOTP
                   </label>
                   <Input
+                    id="totp-code"
                     type="text"
                     inputMode="numeric"
                     placeholder="000000"
@@ -271,10 +273,11 @@ export default function SecurityPage() {
                   </Button>
                 </div>
                 <form onSubmit={handleDisable} className="space-y-2" noValidate>
-                  <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                  <label htmlFor="totp-disable-password" className="font-mono text-xs tracking-widest text-muted-foreground">
                     CONFIRMA TU CONTRASEÑA PARA DESACTIVAR
                   </label>
                   <Input
+                    id="totp-disable-password"
                     type="password"
                     placeholder="••••••••••"
                     value={password}

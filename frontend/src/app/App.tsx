@@ -30,20 +30,19 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    const loadArticles = async () => {
       try {
         const data = await getArticles();
         if (!cancelled) {
           setArticles(data);
         }
-      } catch (err) {
-        console.error('Error al cargar artículos:', err);
       } finally {
         if (!cancelled) {
           setLoadingArticles(false);
         }
       }
-    })();
+    };
+    loadArticles().catch((err) => console.error('Error al cargar artículos:', err));
     return () => { cancelled = true; };
   }, []);
 

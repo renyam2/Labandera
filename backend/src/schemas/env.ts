@@ -15,6 +15,10 @@ const envSchema = z.object({
     'DATABASE_URL debe ser postgresql://[usuario:pass@]host[:puerto]/basededatos',
   ),
   JWT_SECRET: z.string().min(32, { message: 'JWT_SECRET debe tener al menos 32 caracteres' }),
+  // Orígenes permitidos para CORS, separados por comas
+  CORS_ORIGINS: z.string().default(
+    'http://localhost:5173,http://labandera.lat,https://labandera.lat,http://api.labandera.lat,https://api.labandera.lat',
+  ),
 })
 
 export type Env = z.infer<typeof envSchema>

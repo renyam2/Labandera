@@ -25,16 +25,16 @@ export default function ContactoPage() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div>
-              <label className="font-mono text-xs tracking-widest block mb-1.5">NOMBRE</label>
-              <input type="text" required className="w-full bg-input-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" />
+              <label htmlFor="contact-name" className="font-mono text-xs tracking-widest block mb-1.5">NOMBRE</label>
+              <input id="contact-name" type="text" required className="w-full bg-input-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" />
             </div>
             <div>
-              <label className="font-mono text-xs tracking-widest block mb-1.5">CORREO ELECTRÓNICO</label>
-              <input type="email" required className="w-full bg-input-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" />
+              <label htmlFor="contact-email" className="font-mono text-xs tracking-widest block mb-1.5">CORREO ELECTRÓNICO</label>
+              <input id="contact-email" type="email" required className="w-full bg-input-background border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" />
             </div>
             <div>
-              <label className="font-mono text-xs tracking-widest block mb-1.5">MENSAJE</label>
-              <textarea required rows={5} className="w-full bg-input-background border border-border px-4 py-3 text-sm resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" style={{ fontFamily: "'Lora', serif" }}></textarea>
+              <label htmlFor="contact-message" className="font-mono text-xs tracking-widest block mb-1.5">MENSAJE</label>
+              <textarea id="contact-message" required rows={5} className="w-full bg-input-background border border-border px-4 py-3 text-sm resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition" style={{ fontFamily: "'Lora', serif" }}></textarea>
             </div>
             <button type="submit" className="w-full bg-accent text-accent-foreground py-3 font-mono text-sm tracking-widest hover:bg-primary transition-colors flex items-center justify-center gap-2">
               <Send className="w-4 h-4" /> ENVIAR MENSAJE

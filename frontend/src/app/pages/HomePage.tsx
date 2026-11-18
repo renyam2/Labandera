@@ -71,7 +71,6 @@ export default function HomePage({
         {searchOpen && (
           <div className="border-t border-border px-4 py-2 max-w-7xl mx-auto">
             <input
-              autoFocus
               type="search"
               placeholder="Buscar notas..."
               value={searchTerm}

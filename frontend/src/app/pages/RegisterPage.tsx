@@ -103,10 +103,11 @@ export default function RegisterPage({ onLogin }: { onLogin: () => void }) {
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div className="space-y-2">
-                <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                <label htmlFor="register-name" className="font-mono text-xs tracking-widest text-muted-foreground">
                   NOMBRE COMPLETO
                 </label>
                 <Input
+                  id="register-name"
                   type="text"
                   placeholder="Tu nombre"
                   value={name}
@@ -115,10 +116,11 @@ export default function RegisterPage({ onLogin }: { onLogin: () => void }) {
                 />
               </div>
               <div className="space-y-2">
-                <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                <label htmlFor="register-email" className="font-mono text-xs tracking-widest text-muted-foreground">
                   CORREO ELECTRÓNICO
                 </label>
                 <Input
+                  id="register-email"
                   type="email"
                   placeholder="tu.nombre@labandera.mx"
                   value={email}
@@ -127,11 +129,12 @@ export default function RegisterPage({ onLogin }: { onLogin: () => void }) {
                 />
               </div>
               <div className="space-y-2">
-                <label className="font-mono text-xs tracking-widest text-muted-foreground">
+                <label htmlFor="register-password" className="font-mono text-xs tracking-widest text-muted-foreground">
                   CONTRASEÑA
                 </label>
                 <div className="relative">
                   <Input
+                    id="register-password"
                     type={showPassword ? "text" : "password"}
                     placeholder="••••••••••"
                     value={password}

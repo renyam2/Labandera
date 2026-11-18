@@ -17,7 +17,7 @@ export default function ArticleLoader({ setCurrentArticle }: { setCurrentArticle
     }
 
     let cancelled = false;
-    (async () => {
+    const loadArticle = async () => {
       try {
         const res = await getArticleById(id);
         if (!cancelled) {
@@ -40,17 +40,18 @@ export default function ArticleLoader({ setCurrentArticle }: { setCurrentArticle
           };
           setCurrentArticle(frontendArticle);
         }
-      } catch (err) {
-        if (!cancelled) {
-          console.error('Error al cargar artículo:', err);
-          setError('No se encontró el artículo solicitado.');
-        }
       } finally {
         if (!cancelled) {
           setLoading(false);
         }
       }
-    })();
+    };
+    loadArticle().catch((err) => {
+      if (!cancelled) {
+        console.error('Error al cargar artículo:', err);
+        setError('No se encontró el artículo solicitado.');
+      }
+    });
 
     return () => { cancelled = true; };
   }, [id, navigate, setCurrentArticle]);

@@ -1,15 +1,23 @@
 // PRACTICA 8 - Fase 2: pruebas UNITARIAS de la lógica de negocio de 2FA.
 // Sin servidor, sin base de datos: solo funciones puras de totp.service.
-// Doble de prueba: vi.spyOn(Math, 'random') para aislar la dependencia
-// aleatoria de generateBackupCodes.
+// Doble de prueba: vi.mock('node:crypto') para aislar la dependencia
+// aleatoria (CSPRNG) de generateBackupCodes.
 import { describe, it, expect, vi, afterAll } from 'vitest'
 import { authenticator } from 'otplib'
+import { randomInt } from 'node:crypto'
 import {
   verifyTotpCode,
   generateTotpSecret,
   buildOtpauthUri,
   generateBackupCodes,
 } from '../src/features/twofactor/totp.service'
+
+// Sustituye solo randomInt por un mock; el resto del módulo crypto se conserva
+// (otplib usa randomBytes internamente).
+vi.mock('node:crypto', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:crypto')>()
+  return { ...actual, randomInt: vi.fn() }
+})
 
 describe('Práctica 8 · Unitarias · verifyTotpCode / generateBackupCodes', () => {
   afterAll(() => vi.restoreAllMocks())
@@ -39,9 +47,9 @@ describe('Práctica 8 · Unitarias · verifyTotpCode / generateBackupCodes', () 
     expect(verifyTotpCode(secret, 'abc123')).toBe(false)
   })
 
-  it('Doble de prueba: generateBackupCodes con Math.random determinístico', async () => {
+  it('Doble de prueba: generateBackupCodes con CSPRNG determinístico', async () => {
     // Aisla la dependencia externa (aleatoriedad) con un doble determinístico.
-    vi.spyOn(Math, 'random').mockImplementation(() => 0)
+    vi.mocked(randomInt).mockReturnValue(0)
     const { codes, codeHashes } = await generateBackupCodes(3)
     expect(codes).toEqual(['00000000', '00000000', '00000000'])
     expect(codeHashes).toHaveLength(3)

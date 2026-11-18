@@ -36,14 +36,11 @@ export default function UploadPage({ onBack, onPublish }: { onBack: () => void; 
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      try {
-        const data = await getCategories();
-        if (!cancelled) setCategories(data);
-      } catch (err) {
-        console.error('Error al cargar categorías:', err);
-      }
-    })();
+    const loadCategories = async () => {
+      const data = await getCategories();
+      if (!cancelled) setCategories(data);
+    };
+    loadCategories().catch((err) => console.error('Error al cargar categorías:', err));
     return () => { cancelled = true; };
   }, []);
 
@@ -156,10 +153,11 @@ export default function UploadPage({ onBack, onPublish }: { onBack: () => void; 
           <div className="lg:col-span-2 space-y-6">
             {/* Title */}
             <div>
-              <label className="font-mono text-xs tracking-widest block mb-1.5">
+              <label htmlFor="upload-title" className="font-mono text-xs tracking-widest block mb-1.5">
                 TITULAR *
               </label>
               <input
+                id="upload-title"
                 type="text"
                 required
                 value={form.title}
@@ -172,10 +170,11 @@ export default function UploadPage({ onBack, onPublish }: { onBack: () => void; 
 
             {/* Summary */}
             <div>
-              <label className="font-mono text-xs tracking-widest block mb-1.5">
+              <label htmlFor="upload-summary" className="font-mono text-xs tracking-widest block mb-1.5">
                 RESUMEN / LEAD *
               </label>
               <textarea
+                id="upload-summary"
                 required
                 value={form.summary}
                 onChange={(e) => set("summary", e.target.value)}
@@ -188,10 +187,11 @@ export default function UploadPage({ onBack, onPublish }: { onBack: () => void; 
 
             {/* Body */}
             <div>
-              <label className="font-mono text-xs tracking-widest block mb-1.5">
+              <label htmlFor="upload-body" className="font-mono text-xs tracking-widest block mb-1.5">
                 CUERPO DE LA NOTA *
               </label>
               <textarea
+                id="upload-body"
                 required
                 value={form.body}
                 onChange={(e) => set("body", e.target.value)}
@@ -207,10 +207,11 @@ export default function UploadPage({ onBack, onPublish }: { onBack: () => void; 
 
             {/* Image upload */}
             <div>
-              <label className="font-mono text-xs tracking-widest block mb-1.5">
+              <label htmlFor="upload-files" className="font-mono text-xs tracking-widest block mb-1.5">
                 IMÁGENES / DOCUMENTOS (máx. 5)
               </label>
               <input
+                id="upload-files"
                 ref={fileRef}
                 type="file"
                 accept="image/*"
@@ -259,19 +260,20 @@ export default function UploadPage({ onBack, onPublish }: { onBack: () => void; 
               </p>
 
               <div>
-                <label className="font-mono text-xs tracking-widest block mb-1.5">
+                <p className="font-mono text-xs tracking-widest block mb-1.5">
                   <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> PERIODISTA</span>
-                </label>
+                </p>
                 <p className="w-full bg-card border border-border px-3 py-2 text-sm text-foreground">
                   {currentUser?.name || "Desconocido"}
                 </p>
               </div>
 
               <div>
-                <label className="font-mono text-xs tracking-widest block mb-1.5">
+                <label htmlFor="upload-category" className="font-mono text-xs tracking-widest block mb-1.5">
                   <span className="flex items-center gap-1"><Tag className="w-3 h-3" /> CATEGORÍA *</span>
                 </label>
                 <select
+                  id="upload-category"
                   value={form.categoryId}
                   onChange={(e) => set("categoryId", e.target.value)}
                   required
@@ -285,16 +287,16 @@ export default function UploadPage({ onBack, onPublish }: { onBack: () => void; 
               </div>
 
               <div>
-                <label className="font-mono text-xs tracking-widest block mb-1.5">
+                <p className="font-mono text-xs tracking-widest block mb-1.5">
                   <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> ESTADO / ENTIDAD *</span>
-                </label>
+                </p>
                 <StateSelector value={form.state} onChange={(v) => set("state", v)} />
               </div>
 
               <div>
-                <label className="font-mono text-xs tracking-widest block mb-1.5">
+                <p className="font-mono text-xs tracking-widest block mb-1.5">
                   <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> FECHA</span>
-                </label>
+                </p>
                 <p className="font-mono text-sm text-muted-foreground">
                   {new Date().toLocaleDateString("es-MX", {
                     day: "numeric",
