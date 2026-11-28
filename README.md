@@ -38,9 +38,10 @@ Sitio web de noticias (frontend) con API REST (backend) para autenticación, ges
 cd backend
 pnpm install
 
-# Variables de entorno (crear backend/.env)
+# Variables de entorno (crear backend/.env a partir de backend/.env.example)
 # DATABASE_URL=postgresql://usuario:password@host:5432/labandera
-# JWT_SECRET=<cadena-secreta>
+# JWT_SECRET=<genera uno con: openssl rand -hex 32>
+# SEED_PASSWORD=<opcional; si se omite, el seed genera una aleatoria>
 
 pnpm db:generate   # Generar cliente Prisma
 pnpm db:migrate    # Aplicar migraciones

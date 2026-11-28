@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 import bcrypt from 'bcryptjs'
+import crypto from 'crypto'
 import 'dotenv/config'
 import { ROLES } from '../src/constants/roles'
 
@@ -90,8 +91,10 @@ async function main() {
   }
 
   // ─── 5. Crear usuarios de prueba ─────────────────────────────────────────────
-  const password = 'password123'
-  const hashedPassword = await bcrypt.hash(password, 10)
+  // La contraseña viene de SEED_PASSWORD (.env). Si no está definida, se genera
+  // una aleatoria fuerte y se imprime UNA sola vez al final del seed.
+  const seedPassword = process.env.SEED_PASSWORD ?? crypto.randomBytes(16).toString('hex')
+  const hashedPassword = await bcrypt.hash(seedPassword, 10)
 
   const usuariosPrueba = [
     { name: 'Admin Test', email: 'admin@labandera.mx', role: ROLES.ADMIN },
@@ -134,10 +137,16 @@ async function main() {
   }
 
   console.log('\n✅ Seed completado exitosamente.')
-  console.log('\n📋 Credenciales de prueba:')
-  console.log('  Admin:    admin@labandera.mx / password123')
-  console.log('  Editor:   editor@labandera.mx / password123')
-  console.log('  Usuario:  usuario@labandera.mx / password123')
+  console.log('\n📋 Cuentas de prueba:')
+  console.log('  Admin:    admin@labandera.mx')
+  console.log('  Editor:   editor@labandera.mx')
+  console.log('  Usuario:  usuario@labandera.mx')
+  if (process.env.SEED_PASSWORD) {
+    console.log('  Contraseña: definida en SEED_PASSWORD (.env)')
+  } else {
+    console.log(`  Contraseña generada: ${seedPassword}`)
+    console.log('  ⚠️ Guárdala ahora; no se volverá a mostrar.')
+  }
 }
 
 main()
