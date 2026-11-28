@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { ShieldCheck, Shield, KeyRound, RefreshCw, Copy, Check, AlertTriangle } from "lucide-react";
+import { ShieldCheck, Shield, KeyRound, RefreshCw, Copy, Check, AlertTriangle, Download } from "lucide-react";
 import { Card, CardHeader, CardContent, CardFooter, CardTitle, CardDescription } from "../components/ui/card";
 import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
@@ -162,6 +162,18 @@ export default function SecurityPage() {
                   <Shield className="w-4 h-4" />
                   {loading ? "GENERANDO..." : "ACTIVAR 2FA"}
                 </Button>
+                <a
+                  href="/wear-app.apk"
+                  download="wear-app.apk"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background hover:bg-accent/10 transition-colors h-10 px-4 font-mono text-xs tracking-widest text-muted-foreground"
+                >
+                  <Download className="w-4 h-4" />
+                  DESCARGAR APP DEL SMART WATCH (APK)
+                </a>
+                <p className="font-mono text-xs text-muted-foreground leading-relaxed">
+                  INSTALA EL APK EN TU SMART WATCH (Wear OS 3+) Y ESCANEA EL
+                  CÓDIGO QR CON ÉL PARA GENERAR EL PIN DE 6 DÍGITOS.
+                </p>
               </div>
             )}
 
@@ -185,6 +197,14 @@ export default function SecurityPage() {
                     onFocus={(e) => e.target.select()}
                   />
                 </div>
+                <a
+                  href="/wear-app.apk"
+                  download="wear-app.apk"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background hover:bg-accent/10 transition-colors h-10 px-4 font-mono text-xs tracking-widest text-muted-foreground"
+                >
+                  <Download className="w-4 h-4" />
+                  DESCARGAR APP DEL SMART WATCH (APK)
+                </a>
                 {error && (
                   <p className="font-mono text-xs text-accent" role="alert">{error}</p>
                 )}
