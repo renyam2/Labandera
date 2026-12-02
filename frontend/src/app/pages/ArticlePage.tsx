@@ -19,12 +19,12 @@ export default function ArticlePage({
   return (
     <div className="min-h-screen bg-background">
       {/* Hero image */}
-      <div className="relative w-full bg-muted" style={{ height: "420px" }}>
+      <div className="relative w-full bg-muted h-[280px] sm:h-[420px]">
         <img
           src={article.imageUrl}
           alt={article.title}
           className="w-full h-full object-cover"
-          loading="lazy"
+          loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 max-w-5xl mx-auto">

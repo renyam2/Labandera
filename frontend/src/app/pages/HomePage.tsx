@@ -103,13 +103,12 @@ export default function HomePage({
           >
 
 
-            <div className="relative overflow-hidden bg-muted">
+            <div className="relative overflow-hidden bg-muted aspect-video lg:aspect-auto">
               <img
                 src={featured.imageUrl}
                 alt={featured.title}
-                className="w-full h-64 lg:h-full object-cover group-hover:scale-102 transition-transform duration-500"
-                loading="lazy"
-                style={{ minHeight: "260px" }}
+                className="w-full h-full min-h-[260px] object-cover group-hover:scale-102 transition-transform duration-500"
+                loading="eager"
               />
               <div className="absolute inset-0 bg-foreground/10 group-hover:bg-foreground/0 transition-colors" />
             </div>
