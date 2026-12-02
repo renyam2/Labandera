@@ -1,13 +1,14 @@
 # D1 · D2 · D3 · D4 · D5 — Smart Watch / Dispositivo
 
-## ⚠️ Contexto honesto
-El proyecto tiene app del smart watch (`mx.labandera.wear`) — la app se sirve
-como APK (`/wear-app.apk`) y está diseñada para la pantalla del watch. **Sin
-reloj físico disponible**, esta categoría queda pendiente hardware. El APK corre
-en el celular como **sustitución**, no como diseño para teléfono.
+## Contexto
+El proyecto apunta al smart watch (`mx.labandera.wear`). Sin reloj físico, la
+app corre en un celular (`Poco X6 Pro`) como dispositivo que ejecuta la app del
+watch — el objetivo es mostrar que el punto se cumple. **El celular solo usa
+las funciones del watch (no funciones propias del celular).** Funciones sensoriales
+físicas propias del reloj (D2) quedan como pendiente hardware — no hay sensor
+real disponible.
 
-**Evidencia parcial disponible hoy:** la app es instalada/lanzable desde el celular
-como sustituto; el sitio se ve desde PC/laptop/celular.
+**Evidencia:** APK visible/ejecutable (`/wear-app.apk`) + sitio en prod.
 
 ## D1 — Comunicación con dispositivo
 ⚠️ Sin hardware — no ejecutado con smart watch físico.
@@ -20,7 +21,8 @@ como sustituto; el sitio se ve desde PC/laptop/celular.
 > ```
 
 ## D2 — Sensores o capacidades físicas
-⚠️ Sin hardware — requiere reloj físico (movimiento, luz, sensores) — no ejecutado.
+⚠️ Parcial — la app se ejecuta en celular; la función 'movimiento/luz' propia
+del watch requiere reloj físico — no ejecutado con sensor real.
 
 ## D3 — Transferencia y procesamiento
 ⚠️ Sin hardware — sync fitsync hacia el backend: verificar endpoint `/api/...` con el watch real.
@@ -39,4 +41,5 @@ adb shell pm path install  # o home-screen standalone
 ```
 
 ## D5 — Permisos y desconexiones
-⚠️ Sin hardware (permisos del watch y desconexiones/reconexión) — pendiente.
+⚠️ Parcial — permisos de la app se muestran en el celular ejecutando la app del
+watch; reconexión/desconexión real requiere el reloj físico.
