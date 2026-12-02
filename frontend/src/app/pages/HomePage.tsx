@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Search, ChevronRight } from "lucide-react";
 import { Article } from "../types";
@@ -26,6 +26,17 @@ export default function HomePage({
 
   const tags = ["TODOS", ...Array.from(new Set(articles.map((a) => a.tag)))];
   const featured = articles.length > 0 ? articles[0] : null;
+
+  // Precarga la imagen del hero para que el LCP no espere al cargador lazy.
+  useEffect(() => {
+    if (!featured?.imageUrl) return;
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = featured.imageUrl;
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, [featured?.imageUrl]);
   const filtered = articles.filter((a) => {
     const matchTag = activeTag === "TODOS" || a.tag === activeTag;
     const matchSearch =
@@ -109,6 +120,7 @@ export default function HomePage({
                 alt={featured.title}
                 className="w-full h-full min-h-[260px] object-cover group-hover:scale-102 transition-transform duration-500"
                 loading="eager"
+                fetchPriority="high"
               />
               <div className="absolute inset-0 bg-foreground/10 group-hover:bg-foreground/0 transition-colors" />
             </div>
