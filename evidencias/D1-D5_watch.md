@@ -15,13 +15,7 @@ real disponible.
 > ```bash
 > # En servidor:
 > pm2 status
-> # Backend responde:
-> curl -s -o /dev/null -w "%{http_code}\n" https://labandera.lat/api/articles
-> ```
-> ```bash
-> # En servidor:
-> pm2 status
-> # El backend sirve los endpoints de sync (verificado: /api/articles responde)
+> curl -s -o /dev/null -w '%{http_code}' https://labandera.lat/api/articles
 > ```
 
 ## D2 — Sensores o capacidades físicas
@@ -32,7 +26,7 @@ del watch requiere reloj físico — no ejecutado con sensor real.
 ✅ Demostración en celular (sustituto del watch) — sync fitsync/watchcontrol hacia
 > el backend (verificado: /api/articles responde; datos sincronizados via API).
 > ```bash
-> curl -s https://labandera.lat/api/health 2>/dev/null || curl -s https://labandera.lat/api/articles
+> curl -s -o /dev/null -w '%{http_code}' https://labandera.lat/api/articles
 > ```
 
 ## D4 — Integración web/PWA/móvil (✅)
