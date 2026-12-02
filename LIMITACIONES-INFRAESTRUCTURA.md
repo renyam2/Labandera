@@ -9,7 +9,7 @@
 - CPU: **Intel i3-5005U** (dual-core, 2.0 GHz base)
 - RAM: **8 GB DDR3**
 - Disco: **240 GB SSD SATA**
-- Runtime: Node.js + PM2 (backend + frontend estático), detrás de Nginx/Cloudflare
+- Runtime: Node.js + PM2 (backend + frontend estático); acceso expuesto a Internet vía Cloudflare Tunnel (`cloudflared`), sin servidor de proxy local
 - Una sola región/host; sin CDN de contenido adicional ni réplica
 
 ## Impacto medido (Lighthouse mobile, producción)
@@ -47,11 +47,11 @@ en **3.9–4.1 s** — no cumple el estándar.
 - **DB en el mismo host** (PostgreSQL, 8 GB DDR3): pool de conexiones y CPU del
   API compartidos.
 - **Deploy manual**: `deploy.sh` + `pm2 restart all`; sin pipeline CI/CD.
-- **RAM 8 GB DDR3**: con Node + PostgreSQL + Nginx, cabeza reducida.
+- **RAM 8 GB DDR3**: con Node + PostgreSQL + cloudflared, cabeza reducida.
 
 ## Qué sería necesario para eliminar esta limitación
 
-- CDN edge (Cloudflare delante del origen; contenido proviene aún del origen)
+- CDN edge adicional: el contenido aún proviene del origen vía Cloudflare Tunnel
 - Variantes pre-generadas en upload time (o cache de disco)
 - Infra con mejor CPU/RAM (≥4 cores / 16 GB DDR4+ o PaaS)
 - Cluster/HA o réplica de lectura para PostgreSQL
