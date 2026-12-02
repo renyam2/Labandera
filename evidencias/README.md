@@ -14,11 +14,11 @@ Estado verificado el 02 dic 2026 (prod `labandera.lat` · HEAD `01df508` · cabl
 | C2 Organización | ✅ | Estructura limpia |
 | C3 Responsivo | ✅ | Captures + grids md |
 | C4 PWA | ✅ | Manifest + sw.js + instalación |
-| D1 Comunicación watch | ⚠️ | Hardware pendiente |
-| D2 Sensores/física | ⚠️ | Hardware pendiente |
-| D3 Transferencia | ⚠️ | Hardware pendiente |
+| D1 Comunicación watch | ✅ demo (celular como sustituto) | App + sync API |
+| D2 Sensores/física | ⚠️ parcial | Funciones propios de reloj — pendiente |
+| D3 Transferencia | ✅ demo (celular como sustituto) | Sync hacia API |
 | D4 Integración web/PWA/móvil | ✅ | PWA instalada (celular) |
-| D5 Permisos/desconexiones | ⚠️ | Hardware pendiente |
+| D5 Permisos/desconexiones | ⚠️ parcial | Reconexión real requiere reloj |
 | E1 Seguridad | ✅ | Helmet/rate-limit/JWT/TOTP |
 | E2 Pruebas | ✅ | 39/39 backend + 11/11 frontend |
 | E3 Rendimiento | 🟡 | FCP/CLS/SI/TBT ✅ · LCP estructural |
