@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Search, ChevronRight } from "lucide-react";
 import { Article } from "../types";
+import { variantSrcset, variantUrl } from "../services/variants";
 import TagBadge from "../components/TagBadge";
 import Footer from "../components/Footer";
 import ArticleCard from "../components/ArticleCard";
@@ -33,7 +34,7 @@ export default function HomePage({
     const link = document.createElement("link");
     link.rel = "preload";
     link.as = "image";
-    link.href = featured.imageUrl;
+    link.href = variantUrl(featured.imageUrl, 960);
     document.head.appendChild(link);
     return () => link.remove();
   }, [featured?.imageUrl]);
@@ -116,7 +117,9 @@ export default function HomePage({
 
             <div className="relative overflow-hidden bg-muted aspect-video lg:aspect-auto">
               <img
-                src={featured.imageUrl}
+                src={variantUrl(featured.imageUrl, 960)}
+                srcSet={variantSrcset(featured.imageUrl)}
+                sizes="(max-width: 1024px) 100vw, 60vw"
                 alt={featured.title}
                 className="w-full h-full min-h-[260px] object-cover group-hover:scale-102 transition-transform duration-500"
                 loading="eager"

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, MapPin, Droplets } from "lucide-react";
 import { Article } from "../types";
+import { variantSrcset, variantUrl } from "../services/variants";
 import TagBadge from "../components/TagBadge";
 
 export default function ArticlePage({
@@ -21,7 +22,9 @@ export default function ArticlePage({
       {/* Hero image */}
       <div className="relative w-full bg-muted h-[280px] sm:h-[420px]">
         <img
-          src={article.imageUrl}
+          src={variantUrl(article.imageUrl, 960)}
+          srcSet={variantSrcset(article.imageUrl)}
+          sizes="100vw"
           alt={article.title}
           className="w-full h-full object-cover"
           loading="eager"
