@@ -14,6 +14,7 @@ export default function RegisterPage({ onLogin }: { onLogin: () => void }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [role, setRole] = useState<'Usuario' | 'Editor'>('Usuario');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +32,7 @@ export default function RegisterPage({ onLogin }: { onLogin: () => void }) {
 
     setLoading(true);
     try {
-      const res = await register(name, email, password);
+      const res = await register(name, email, password, role);
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
       navigate("/");
@@ -151,6 +152,21 @@ export default function RegisterPage({ onLogin }: { onLogin: () => void }) {
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="register-role" className="font-mono text-xs tracking-widest text-muted-foreground">
+                  TIPO DE CUENTA
+                </label>
+                <select
+                  id="register-role"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as 'Usuario' | 'Editor')}
+                  className="flex h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <option value="Usuario">Lector — solo lectura</option>
+                  <option value="Editor">Editor — puede publicar</option>
+                </select>
               </div>
 
               {error && (

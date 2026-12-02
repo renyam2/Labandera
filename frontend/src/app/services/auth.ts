@@ -12,5 +12,5 @@ export const login = async (email: string, password: string): Promise<LoginRespo
   return res.data
 }
 
-export const register = (name: string, email: string, password: string) =>
-  api.post('/auth/register', { name, email, password })
+export const register = (name: string, email: string, password: string, role?: string) =>
+  api.post('/auth/register', { name, email, password, role })

@@ -24,6 +24,25 @@ describe('Auth', () => {
     expect(res.body.user.roles).toContain('Usuario')
   })
 
+  it('POST /api/auth/register con role Editor asigna rol Editor', async () => {
+    const email2 = `editor-register-${Date.now()}@labandera.test`
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ name: 'Editor Reg', email: email2, password, role: 'Editor' })
+
+    expect(res.status).toBe(201)
+    expect(res.body.user.roles).toContain('Editor')
+  })
+
+  it('POST /api/auth/register con role Administrador es rechazado', async () => {
+    const email3 = `admin-register-${Date.now()}@labandera.test`
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ name: 'Admin Reg', email: email3, password, role: 'Administrador' })
+
+    expect(res.status).toBe(400)
+  })
+
   it('POST /api/auth/register con email duplicado responde 400', async () => {
     const res = await request(app)
       .post('/api/auth/register')

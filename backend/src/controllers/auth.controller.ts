@@ -11,7 +11,7 @@ import { AuthRequest } from '../middlewares/auth'
 const PENDING_TTL = '5m'
 
 export const register = async (req: Request, res: Response) => {
-  const { name, email, password } = req.body
+  const { name, email, password, role } = req.body
 
   const exists = await prisma.user.findUnique({ where: { email } })
   if (exists) return res.status(400).json({ message: 'Email ya registrado' })
@@ -21,13 +21,13 @@ export const register = async (req: Request, res: Response) => {
     data: { name, email, password: hashed }
   })
 
-  // Asignar rol por defecto "Usuario"
-  const defaultRole = await prisma.role.findUnique({ where: { name: ROLES.USER } })
-  if (defaultRole) {
+  // Asignar el rol elegido en el registro ( Lector u Editor )
+  const chosenRole = await prisma.role.findUnique({ where: { name: role || ROLES.USER } })
+  if (chosenRole) {
     await prisma.userRole.create({
       data: {
         userId: user.id,
-        roleId: defaultRole.id,
+        roleId: chosenRole.id,
       }
     })
   }
