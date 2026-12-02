@@ -5,7 +5,7 @@
 
 ## Objetivos (F1 / F2)
 
-- **F1 (Demo):** mostrar el sitio en prod, PWA instalada, login 2FA, artículos, y (si el reloj está disponible) la integración del watch.
+- **F1 (Demo):** mostrar el sitio en prod (PC/laptop/celular), PWA en standalone, login 2FA, artículos, y la app del **smart watch standalone** (sin intermediario de teléfono).
 - **F2 (Dominio):** explicar arquitectura, decisiones y rendimiento sin improvisar.
 
 ## Pre-run (5 min antes)
@@ -13,9 +13,9 @@
 - [ ] `git log -1` — HEAD en `feat/2fa-foundation`
 - [ ] `pm2 status` en el servidor — `labandera` processes running
 - [ ] `curl` `https://labandera.lat/api/health`/`/api/articles` — 200
-- [ ] PWA instalada y visible en home del teléfono
-- [ ] Reloj/celular listo para 2FA (si el watch está disponible)
-- [ ] Navegador moderno + celular con la PWA instalada
+- [ ] Sitio visible desde PC/laptop/celular (PWA en standalone si hay celular disponible)
+- [ ] Watch con la app standalone (sin teléfono intermediario)
+- [ ] Navegador moderno + dispositivo con la PWA
 - [ ] Lighthouse export disponible (`/tmp/lh-prod-*.json` o screenshot)
 
 ## Script F1 — Secuencia sugerida (15–20 min)
@@ -23,7 +23,7 @@
 ### 1. Sitio (5 min)
 - [ ] Home en prod — banner, grid de artículos, hero con srcset/variants
 - [ ] Abrir un artículo — imagen responsiva, skeleton loader
-- [ ] Abrir en celular (PWA instalada) — display standalone, sin barra del navegador
+- [ ] Abrir en dispositivo (PC/laptop/celular) — mostrar PWA standalone si se instala
 
 ### 2. Funcionalidades (5 min)
 - [ ] Navegar categorías / secciones
@@ -39,9 +39,11 @@
 - [ ] Mostrar `pnpm test` backend (39/39) + frontend (11/11) con terminal
 - [ ] Lighthouse mobile prod (screenshot o `lh-prod-*.json`): FCP 1.6s, CLS ~0, SI 1.7s, LCP 3.9s (estructural)
 
-### 5. Watch (opcional, 5 min) — si hay hardware
-- [ ] TOTP en reloj, notificación de artículo
-- [ ] App fitsync/watchcontrol
+### 5. Watch — standalone (5 min)
+> El watch **no requiere un teléfono intermediario** — la app corre en el dispositivo.
+- [ ] Watch con la app fitsync/watchcontrol instalada
+- [ ] Navegación/notificación desde el watch a la web (si aplica)
+- [ ] Demo de datos sincronizados del watch hacia el backend (fitsync)
 
 ## Script F2 — Dominio (explicación guiada)
 
@@ -53,6 +55,7 @@
   - Fuentes preconnect + stylesheet + preload
   - Build reproducible (pnpm lockfile)
 - **Rendimiento (E3):** LCP estructural — i3-5005U / 8GB DDR3 / single-region; FCP/CLS/SI/TBT cumplen; el gap ≤2.5s queda documentado como limitación de hardware.
+- **Watch standalone:** la app del watch no requiere un teléfono intermediario — corre en el dispositivo y sincroniza hacia el backend (fitsync/watchcontrol).
 - **Por qué PWA:** standalone + offline app shell, sin app store.
 
 ## Respaldo si algo falla
@@ -65,7 +68,7 @@
 
 - C1–C4, A/B/E1/E2/G1: listo y verificado en prod
 - E3: overall 0.86 / FCP 1.6s / CLS ~0 / SI 1.6–2.5s / LCP 3.9–4.1s (no cumple ≤2.5s por infra)
-- D1–D5 (watch):pendiente — no ejecutado con hardware real en esta demo
+- D1–D5 (watch): pendiente — no ejecutado con hardware real en esta demo
 - F2 (dominance): este script es la explicación
 
 ---
