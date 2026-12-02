@@ -39,11 +39,13 @@
 - [ ] Mostrar `pnpm test` backend (39/39) + frontend (11/11) con terminal
 - [ ] Lighthouse mobile prod (screenshot o `lh-prod-*.json`): FCP 1.6s, CLS ~0, SI 1.7s, LCP 3.9s (estructural)
 
-### 5. Watch — standalone (5 min)
-> El watch **no requiere un teléfono intermediario** — la app corre en el dispositivo.
-- [ ] Watch con la app fitsync/watchcontrol instalada
-- [ ] Navegación/notificación desde el watch a la web (si aplica)
-- [ ] Demo de datos sincronizados del watch hacia el backend (fitsync)
+### 5. Watch (5 min)
+> El watch es la meta del proyecto y no requiere teléfono intermediario —
+> la app está pensada para la pantalla del watch. Sin hardware físico, el APK
+> corre en un teléfono como sustituto, **no** como diseño para celular.
+- [ ] APK del watch (fitsync/watchcontrol) instalado y funcionando
+- [ ] Mostrar que es la pantalla/app del watch (formato standalone, no UI móvil)
+- [ ] Demo de datos sincronizados hacia el backend (fitsync)
 
 ## Script F2 — Dominio (explicación guiada)
 
@@ -68,7 +70,7 @@
 
 - C1–C4, A/B/E1/E2/G1: listo y verificado en prod
 - E3: overall 0.86 / FCP 1.6s / CLS ~0 / SI 1.6–2.5s / LCP 3.9–4.1s (no cumple ≤2.5s por infra)
-- D1–D5 (watch): pendiente — no ejecutado con hardware real en esta demo
+- D1–D5 (watch): pendiente hardware — el APK en el teléfono es **sustitución**, no la demo real del watch. Sin smart watch físico, D1–D5 quedan en "no ejecutado con reloj real".
 - F2 (dominance): este script es la explicación
 
 ---
