@@ -7,6 +7,7 @@ import authRoutes from './routes/auth.routes'
 import totpRoutes from './features/twofactor/totp.routes'
 import articleRoutes from './routes/article.routes'
 import categoryRoutes from './routes/category.routes'
+import uploadVariantsRoutes from './routes/uploadVariants.routes'
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler'
 import { apiLimiter } from './middlewares/rateLimit'
 import { validateEnv } from './schemas/env'
@@ -29,7 +30,9 @@ app.get('/', (req, res) => {
   res.json({ message: 'Labandera API funcionando 🚀' })
 })
 
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')))
+// Variantes resized van antes del estático para no envenenar req.params
+app.use('/uploads', uploadVariantsRoutes)
+app.use('/uploads', express.static(path.join(__dirname, '../uploads'), { maxAge: '1y', immutable: true }))
 app.use('/api', apiLimiter)
 app.use('/api/auth', authRoutes)
 app.use('/api/auth/totp', totpRoutes)
