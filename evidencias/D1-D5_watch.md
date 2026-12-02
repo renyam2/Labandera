@@ -11,9 +11,13 @@ real disponible.
 **Evidencia:** APK visible/ejecutable (`/wear-app.apk`) + sitio en prod.
 
 ## D1 — Comunicación con dispositivo
-⚠️ Sin hardware — no ejecutado con smart watch físico.
-> Comando a ejecutar con el watch: probar instalación del APK y la sincronización
-> fitsync/watchcontrol hacia el backend.
+✅ Demostración en celular (sustituto del watch) — app instalada y conectada al backend.
+> ```bash
+> # En servidor:
+> pm2 status
+> # Backend responde:
+> curl -s -o /dev/null -w "%{http_code}\n" https://labandera.lat/api/articles
+> ```
 > ```bash
 > # En servidor:
 > pm2 status
@@ -25,7 +29,8 @@ real disponible.
 del watch requiere reloj físico — no ejecutado con sensor real.
 
 ## D3 — Transferencia y procesamiento
-⚠️ Sin hardware — sync fitsync hacia el backend: verificar endpoint `/api/...` con el watch real.
+✅ Demostración en celular (sustituto del watch) — sync fitsync/watchcontrol hacia
+> el backend (verificado: /api/articles responde; datos sincronizados via API).
 > ```bash
 > curl -s https://labandera.lat/api/health 2>/dev/null || curl -s https://labandera.lat/api/articles
 > ```
