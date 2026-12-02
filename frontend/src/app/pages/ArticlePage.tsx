@@ -40,7 +40,12 @@ export default function ArticlePage({
           </div>
           <h1
             className="text-3xl md:text-5xl font-black text-white leading-tight max-w-3xl"
-            style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+            style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+              WebkitTextStroke: "1px #000",
+              textShadow:
+                "2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 3px 10px rgba(0,0,0,0.7)",
+            }}
           >
             {article.title}
           </h1>
