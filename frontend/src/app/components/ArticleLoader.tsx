@@ -35,8 +35,7 @@ export default function ArticleLoader({ setCurrentArticle }: { setCurrentArticle
             }).toUpperCase(),
             tag: backendArticle.category?.name || 'SIN CATEGORÍA',
             state: backendArticle.state || '',
-            imageUrl: backendArticle.image || '',
-            featured: false,
+            imageUrl: backendArticle.images?.[0]?.url || '',
           };
           setCurrentArticle(frontendArticle);
         }

@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
-// @ts-expect-error -- objeto global inyectado por widgets.js de Twitter
 declare global {
   interface Window {
     twttr?: { widgets?: { load: () => void } };

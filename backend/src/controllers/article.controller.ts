@@ -8,6 +8,7 @@ import { AuthRequest } from '../middlewares/auth'
 
 export const getArticles: RequestHandler = async (req, res) => {
   const articles = await prisma.article.findMany({
+    where: { published: true },
     include: { author: { select: { id: true, name: true } }, category: true, images: true },
     orderBy: { createdAt: 'desc' }
   })
@@ -16,8 +17,8 @@ export const getArticles: RequestHandler = async (req, res) => {
 
 export const getArticleById: RequestHandler = async (req, res) => {
   const id = req.params.id as string
-  const article = await prisma.article.findUnique({
-    where: { id },
+  const article = await prisma.article.findFirst({
+    where: { id, published: true },
     include: { author: { select: { id: true, name: true } }, category: true, images: true }
   })
   if (!article) return res.status(404).json({ message: 'Artículo no encontrado' })

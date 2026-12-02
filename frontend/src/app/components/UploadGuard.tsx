@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import UploadPage from "../pages/UploadPage";
 
 export default function UploadGuard() {
@@ -9,18 +9,14 @@ export default function UploadGuard() {
     try {
       const user = JSON.parse(raw);
       const roles = user.roles || [];
-      if (!roles.includes("Administrador") && !roles.includes("Editor")) {
-        navigate("/");
-        return null;
+      if (roles.includes("Administrador") || roles.includes("Editor")) {
+        return <UploadPage onBack={() => navigate("/")} onPublish={() => navigate("/")} />;
       }
     } catch (e) {
-      navigate("/");
-      return null;
+      // JSON inválido: redirigir como si no hubiera sesión
     }
-  } else {
-    navigate("/login");
-    return null;
+    return <Navigate to="/" replace />;
   }
 
-  return <UploadPage onBack={() => navigate("/")} onPublish={() => navigate("/")} />;
+  return <Navigate to="/login" replace />;
 }

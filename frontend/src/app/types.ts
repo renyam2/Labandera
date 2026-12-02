@@ -10,9 +10,5 @@ export interface Article {
   tag: string;
   state: string;
   imageUrl: string;
-  featured: boolean;
 }
 
-// ─── Seed data ────────────────────────────────────────────────────────────────
-
-export const TAGS = ["TODOS", "SALUD", "PATRIMONIO", "LEGISLATIVO", "CORRUPCIÓN", "ELECTORAL", "SEGURIDAD"];

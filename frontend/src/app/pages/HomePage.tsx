@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Search, ChevronRight } from "lucide-react";
-import { Article, TAGS } from "../types";
+import { Article } from "../types";
 import TagBadge from "../components/TagBadge";
 import Footer from "../components/Footer";
 import ArticleCard from "../components/ArticleCard";
@@ -22,8 +22,9 @@ export default function HomePage({
   const activeTag = searchParams.get("tag") || "TODOS";
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [highlightedId, setHighlightedId] = useState<number | null>(null);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
+  const tags = ["TODOS", ...Array.from(new Set(articles.map((a) => a.tag)))];
   const featured = articles.length > 0 ? articles[0] : null;
   const filtered = articles.filter((a) => {
     const matchTag = activeTag === "TODOS" || a.tag === activeTag;
@@ -33,7 +34,8 @@ export default function HomePage({
       a.summary.toLowerCase().includes(searchTerm.toLowerCase());
     return matchTag && matchSearch;
   });
-  const rest = filtered.filter((a) => !a.featured);
+  // La nota destacada no se duplica en la rejilla.
+  const rest = filtered.filter((a) => a.id !== featured?.id);
 
   return (
     <div className="min-h-screen bg-background">
@@ -42,7 +44,7 @@ export default function HomePage({
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between overflow-x-auto">
           <nav aria-label="Filtrar por categoría">
             <ul className="flex list-none">
-              {TAGS.map((t) => (
+              {tags.map((t) => (
                 <li key={t}>
                   <button
                     onClick={() => navigate(`/?tag=${encodeURIComponent(t)}`)}

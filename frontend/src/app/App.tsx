@@ -67,7 +67,11 @@ export default function App() {
   const activeSeason = useSeasonalUpdate();
 
   const currentBg = activeSeason?.bgClass || activeEvent?.theme.bgClass || "bg-background";
-  const currentBanner = activeSeason || activeEvent;
+  const currentBanner = activeSeason
+    ? { bannerBg: activeSeason.bannerBg, bannerText: activeSeason.bannerText }
+    : activeEvent
+      ? { bannerBg: activeEvent.theme.bannerBg || "", bannerText: activeEvent.theme.bannerText || "" }
+      : null;
 
   return (
     <div className={`min-h-screen ${currentBg} transition-colors duration-500`}>
@@ -77,7 +81,7 @@ export default function App() {
       >
         Saltar al contenido
       </a>
-      {currentBanner && (
+      {currentBanner && currentBanner.bannerText && (
         <div className={`w-full py-2 text-center font-mono text-sm tracking-widest ${currentBanner.bannerBg}`}>
           {currentBanner.bannerText}
         </div>

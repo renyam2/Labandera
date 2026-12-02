@@ -34,7 +34,6 @@ export const getArticles = async (): Promise<Article[]> => {
     tag: a.category?.name || 'SIN CATEGORÍA',
     state: a.state || '',
     imageUrl: a.images?.[0]?.url || '',
-    featured: false,
   }))
 }
 

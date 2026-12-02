@@ -1,26 +1,21 @@
-import { useNavigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import EstadisticasPage from "../pages/EstadisticasPage";
 
 export default function AdminGuard() {
-  const navigate = useNavigate();
   const raw = localStorage.getItem('user');
 
   if (raw) {
     try {
       const user = JSON.parse(raw);
       const roles = user.roles || [];
-      if (!roles.includes("Administrador")) {
-        navigate("/");
-        return null;
+      if (roles.includes("Administrador")) {
+        return <EstadisticasPage />;
       }
     } catch (e) {
-      navigate("/");
-      return null;
+      // JSON inválido: redirigir como si no hubiera sesión
     }
-  } else {
-    navigate("/login");
-    return null;
+    return <Navigate to="/" replace />;
   }
 
-  return <EstadisticasPage />;
+  return <Navigate to="/login" replace />;
 }
