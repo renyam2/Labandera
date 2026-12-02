@@ -46,12 +46,15 @@ export const createArticle = async (data: {
   state: string
   categoryId: string
 }): Promise<BackendArticle> => {
-  const slug = data.title
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/[^a-z0-9-]/g, '')
+  const slug =
+    data.title
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '')
+      .replace(/-+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'articulo'
 
   const res = await api.post<BackendArticle>('/articles', {
     title: data.title,
